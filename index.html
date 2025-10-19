@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Programs</title>
+</head>
+<body>
+
+<!-- Leap Year -->
+<h3>1. Checking Leap Year</h3>
+<input type="text" id="year" placeholder="Enter year">
+<button onclick="leapYear()">Check</button>
+<p id="out1"></p>
+
+<!-- Grade -->
+<h3>2. Grade Calculation</h3>
+<input type="text" id="marks" placeholder="Enter marks">
+<button onclick="grade()">Calculate</button>
+<p id="out2"></p>
+
+<!-- Divisible by 3 and 5 -->
+<h3>3. Printing Numbers Divisible by 3 and 5(1-100)</h3>
+<button onclick="divisible()">Print</button>
+<p id="out3"></p>
+
+<!-- Valid triangle -->
+<h3>4. Check if a Triangle is valid</h3>
+<input type="text" id="a" placeholder="Angle 1">
+<input type="text" id="b" placeholder="Angle 2">
+<input type="text" id="c" placeholder="Angle 3">
+<button onclick="triangle()">Check</button>
+<p id="out4"></p>
+
+<!-- Sum of even numbers -->
+<h3>5. Printing Sum of all even numbers from 1 to n</h3>
+<input type="text" id="n" placeholder="Enter n">
+<button onclick="evenSum()">Sum</button>
+<p id="out5"></p>
+
+<!-- Prime number -->
+<h3>6. Check if a Number is Prime</h3>
+<input type="text" id="num" placeholder="Enter number">
+<button onclick="prime()">Check</button>
+<p id="out6"></p>
+
+<!-- Star pattern -->
+<h3>7. Printing Pattern of Stars (1 to n)</h3>
+<input type="text" id="rows" placeholder="Enter rows">
+<button onclick="pattern()">Print</button>
+<p id="out7"></p>
+
+<!-- Simple Interest -->
+<h3>8. Simple Interest Calculation</h3>
+<input type="text" id="p" placeholder="Principal">
+<input type="text" id="r" placeholder="Rate">
+<input type="text" id="t" placeholder="Time">
+<button onclick="simpleInterest()">Caluclate</button>
+<p id="out8"></p>
+
+<!-- Check digits -->
+<h3>9. Check if string contains only digits</h3>
+<input type="text" id="str" placeholder="Enter a string">
+<button onclick="digits()">Check</button>
+<p id="out9"></p>
+
+<!-- Reverse -->
+<h3>10. Prining of numbers from n to 1 (reverse)</h3>
+<input type="text" id="num2" placeholder="Enter n">
+<button onclick="reverse()">Print</button>
+<p id="out10"></p>
+
+<script>
+// Leap Year
+function leapYear() {
+  let year = document.getElementById("year").value;
+  if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+    document.getElementById("out1").innerHTML = year + " is a leap year";
+  else
+    document.getElementById("out1").innerHTML = year + " is not a leap year";
+}
+
+// Grade
+function grade() {
+  let marks = document.getElementById("marks").value;
+  let grade;
+  if (marks >= 90) grade = "A";
+  else if (marks >= 75) grade = "B";
+  else if (marks >= 60) grade = "C";
+  else grade = "Fail";
+  document.getElementById("out2").innerHTML = "Grade: " + grade;
+}
+
+// Divisible by 3 and 5
+function divisible() {
+  let out = "";
+  for (let i = 1; i <= 100; i++) {
+    if (i % 3 == 0 && i % 5 == 0) out += i + " ";
+  }
+  document.getElementById("out3").innerHTML = out;
+}
+
+// Valid triangle
+function triangle() {
+  let a = parseInt(document.getElementById("a").value);
+  let b = parseInt(document.getElementById("b").value);
+  let c = parseInt(document.getElementById("c").value);
+  if (a + b + c == 180)
+    document.getElementById("out4").innerHTML = "Triangle is valid";
+  else
+    document.getElementById("out4").innerHTML = "Triangle is not valid";
+}
+
+// Sum of even numbers
+function evenSum() {
+  let n = parseInt(document.getElementById("n").value);
+  let sum = 0;
+  for (let i = 1; i <= n; i++) {
+    if (i % 2 == 0) sum += i;
+  }
+  document.getElementById("out5").innerHTML = "Sum = " + sum;
+}
+
+// Prime number
+function prime() {
+  let num = parseInt(document.getElementById("num").value);
+  let flag = 0;
+  for (let i = 2; i < num; i++) {
+    if (num % i == 0) {
+      flag = 1;
+      break;
+    }
+  }
+  if (num <= 1)
+    document.getElementById("out6").innerHTML = "Not a prime number";
+  else if (flag == 0)
+    document.getElementById("out6").innerHTML = "Prime number";
+  else
+    document.getElementById("out6").innerHTML = "Not a prime number";
+}
+
+// Star pattern
+function pattern() {
+  let rows = parseInt(document.getElementById("rows").value);
+  let out = "";
+  for (let i = 1; i <= rows; i++) {
+    for (let j = 1; j <= i; j++) {
+      out += "*";
+    }
+    out += "<br>";
+  }
+  document.getElementById("out7").innerHTML = out;
+}
+
+// Simple Interest
+function simpleInterest() {
+  let p = parseFloat(document.getElementById("p").value);
+  let r = parseFloat(document.getElementById("r").value);
+  let t = parseFloat(document.getElementById("t").value);
+  let si = (p * r * t) / 100;
+  document.getElementById("out8").innerHTML = "Simple Interest = " + si;
+}
+
+// Check digits only
+function digits() {
+  let str = document.getElementById("str").value;
+  let onlyDigits = true;
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] < '0' || str[i] > '9') {
+      onlyDigits = false;
+      break;
+    }
+  }
+  if (onlyDigits)
+    document.getElementById("out9").innerHTML = "Contains only digits";
+  else
+    document.getElementById("out9").innerHTML = "Contains other characters";
+}
+
+// Reverse numbers
+function reverse() {
+  let n = parseInt(document.getElementById("num2").value);
+  let out = "";
+  for (let i = n; i >= 1; i--) {
+    out += i + " ";
+  }
+  document.getElementById("out10").innerHTML = out;
+}
+</script>
+
+</body>
+</html>
